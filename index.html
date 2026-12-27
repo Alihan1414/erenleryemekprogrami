@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
@@ -339,9 +339,49 @@
               <textarea id="note" name="note" rows="3" placeholder="Örn: Ailece katılıyoruz, hayırlı programlar dileriz..."></textarea>
             </div>
 
+            <div class="field mt-md" id="paymentMethodField">
+              <label>ÖDEME ŞEKLİ <span class="req">*</span></label>
+              <div class="radio-grid">
+                <label class="radio-card payment-card" data-payment="Online Ödeme">
+                  <input type="radio" name="paymentMethod" value="Online Ödeme" />
+                  <span class="radio-ring"></span>
+                  <span class="radio-text">
+                    <strong>Online Ödeme</strong>
+                    <small>Havale / EFT / FAST (IBAN)</small>
+                  </span>
+                </label>
+
+                <label class="radio-card payment-card" data-payment="Post ile Ödeme">
+                  <input type="radio" name="paymentMethod" value="Post ile Ödeme" />
+                  <span class="radio-ring"></span>
+                  <span class="radio-text">
+                    <strong>Post ile Ödeme</strong>
+                    <small>Program günü POS ile</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="iban-box" id="ibanBox" hidden>
+                <div class="iban-row">
+                  <span class="iban-label">IBAN</span>
+                  <div class="iban-value-wrap">
+                    <strong id="ibanText">TR900020500009468482200001</strong>
+                    <button type="button" class="copy-iban-btn" id="copyIbanBtn">Kopyala</button>
+                  </div>
+                </div>
+                <div class="iban-row">
+                  <span class="iban-label">Alıcı Adı</span>
+                  <strong>Çınardere erenler eğitim ve kültüre hizmet derneği</strong>
+                </div>
+                <div class="iban-warning">
+                  Ödemeyi yaparsanız iletişim numarasına dekont ile bilgilendirin.
+                </div>
+              </div>
+            </div>
+
             <div id="formFeedback" class="feedback-msg" role="status" aria-live="polite" hidden></div>
 
-            <button type="submit" class="submit-btn">
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="22" y1="2" x2="11" y2="13"/>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -447,6 +487,6 @@
     </footer>
   </main>
 
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>

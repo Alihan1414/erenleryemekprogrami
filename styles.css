@@ -676,9 +676,80 @@ textarea {
   transition: transform 0.15s ease, filter 0.2s ease;
 }
 
-.submit-btn:hover {
+.submit-btn:hover:not(:disabled) {
   filter: brightness(1.05);
   transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+}
+
+.iban-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 181, 89, 0.4);
+  background: rgba(7, 18, 40, 0.9);
+  display: grid;
+  gap: 10px;
+}
+
+.iban-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.iban-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.iban-value-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.iban-value-wrap strong {
+  font-size: 14.5px;
+  letter-spacing: 0.5px;
+  word-break: break-all;
+}
+
+.copy-iban-btn {
+  border: 1px solid rgba(216, 181, 89, 0.45);
+  background: rgba(216, 181, 89, 0.14);
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.copy-iban-btn:hover {
+  background: rgba(216, 181, 89, 0.28);
+}
+
+.iban-warning {
+  color: #ff5c5c;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 92, 92, 0.45);
+  background: rgba(255, 92, 92, 0.1);
 }
 
 .feedback-msg {

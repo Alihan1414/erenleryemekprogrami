@@ -38,6 +38,7 @@ const state = {
   men: 1,
   women: 0,
   children: 0,
+  paymentMethod: "",
 };
 
 let entriesCache = [];
@@ -55,8 +56,12 @@ const menuToggle = document.getElementById("menuToggle");
 const menuContent = document.getElementById("menuContent");
 
 const rsvpForm = document.getElementById("rsvpForm");
-const submitBtn = rsvpForm.querySelector(".submit-btn");
+const submitBtn = document.getElementById("submitBtn");
 const guestBreakdownBox = document.getElementById("guestBreakdownBox");
+const paymentMethodField = document.getElementById("paymentMethodField");
+const ibanBox = document.getElementById("ibanBox");
+const copyIbanBtn = document.getElementById("copyIbanBtn");
+const ibanText = document.getElementById("ibanText");
 const menCount = document.getElementById("menCount");
 const womenCount = document.getElementById("womenCount");
 const childrenCount = document.getElementById("childrenCount");
@@ -190,16 +195,52 @@ menuToggle.addEventListener("click", () => {
   menuContent.hidden = expanded;
 });
 
-// Radio cards
-document.querySelectorAll(".radio-card").forEach((card) => {
+function updateSubmitButtonState() {
+  if (state.status === "declined") {
+    submitBtn.disabled = false;
+  } else {
+    submitBtn.disabled = !state.paymentMethod;
+  }
+}
+
+// Radio cards (Katılım Durumu)
+document.querySelectorAll(".radio-card[data-status]").forEach((card) => {
   card.addEventListener("click", () => {
     const value = card.dataset.status;
     state.status = value;
-    document.querySelectorAll(".radio-card").forEach((c) => {
+    document.querySelectorAll(".radio-card[data-status]").forEach((c) => {
       c.classList.toggle("selected", c.dataset.status === value);
     });
     guestBreakdownBox.hidden = value !== "attending";
+    paymentMethodField.hidden = value !== "attending";
+    updateSubmitButtonState();
   });
+});
+
+// Payment Method cards
+document.querySelectorAll(".payment-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const value = card.dataset.payment;
+    state.paymentMethod = value;
+    document.querySelectorAll(".payment-card").forEach((c) => {
+      c.classList.toggle("selected", c.dataset.payment === value);
+    });
+    ibanBox.hidden = value !== "Online Ödeme";
+    updateSubmitButtonState();
+  });
+});
+
+// Copy IBAN
+copyIbanBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(ibanText.textContent.trim());
+    copyIbanBtn.textContent = "Kopyalandı!";
+  } catch {
+    copyIbanBtn.textContent = "Kopyalanamadı";
+  }
+  setTimeout(() => {
+    copyIbanBtn.textContent = "Kopyala";
+  }, 1800);
 });
 
 // Step buttons
@@ -236,13 +277,18 @@ rsvpForm.addEventListener("submit", async (e) => {
     return;
   }
 
+  if (state.status === "attending" && !state.paymentMethod) {
+    showFeedback("Lütfen bir ödeme şekli seçiniz (Online Ödeme veya Post ile Ödeme).", "error");
+    return;
+  }
+
   const isAttending = state.status === "attending";
   const men = isAttending ? state.men : 0;
   const women = isAttending ? state.women : 0;
   const children = isAttending ? state.children : 0;
   const total = men + women + children;
-
   const amount = calculateAmount(men, women, children);
+  const paymentMethod = isAttending ? state.paymentMethod : "-";
 
   const entry = {
     fullName,
@@ -253,10 +299,27 @@ rsvpForm.addEventListener("submit", async (e) => {
     children,
     total,
     amount,
+    paymentMethod,
     note,
     createdAt: new Date().toLocaleString("tr-TR"),
     createdAtMs: Date.now(),
   };
+
+  const wpLines = [
+    `Yeni Katılım Bildirimi (15.01.2027)`,
+    `Ad Soyad: ${fullName}`,
+    `Telefon: ${phone}`,
+    `Durum: ${isAttending ? "Katılacak" : "Katılamayacak"}`,
+    isAttending
+      ? `Kişi: ${total} (${men} Bay, ${women} Bayan, ${children} Çocuk - 12 yaş altı)`
+      : null,
+    isAttending ? `Toplam Tutar: ${formatTL(amount)}` : null,
+    isAttending ? `Ödeme Şekli: ${paymentMethod}` : null,
+    note ? `Not: ${note}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const wpUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(wpLines)}`;
 
   const originalBtnHtml = submitBtn.innerHTML;
   submitBtn.disabled = true;
@@ -273,33 +336,19 @@ rsvpForm.addEventListener("submit", async (e) => {
     state.men = 1;
     state.women = 0;
     state.children = 0;
-    document.querySelectorAll(".radio-card").forEach((c) => {
+    state.paymentMethod = "";
+    document.querySelectorAll(".radio-card[data-status]").forEach((c) => {
       c.classList.toggle("selected", c.dataset.status === "attending");
     });
+    document.querySelectorAll(".payment-card").forEach((c) => {
+      c.classList.remove("selected");
+    });
     guestBreakdownBox.hidden = false;
+    paymentMethodField.hidden = false;
+    ibanBox.hidden = true;
     updateGuestCounters();
 
-    const wpLines = [
-      `Yeni Katılım Bildirimi (15.01.2027)`,
-      `Ad Soyad: ${fullName}`,
-      `Telefon: ${phone}`,
-      `Durum: ${isAttending ? "Katılacak" : "Katılamayacak"}`,
-      isAttending
-        ? `Kişi: ${total} (${men} Bay, ${women} Bayan, ${children} Çocuk - 12 yaş altı)`
-        : null,
-      isAttending ? `Toplam Tutar: ${formatTL(amount)}` : null,
-      note ? `Not: ${note}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    const wpUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(wpLines)}`;
-
-    formFeedback.className = "feedback-msg success";
-    formFeedback.innerHTML = isAttending
-      ? `<div>Kaydınız başarıyla alındı! Teşekkürler <strong>${escapeHtml(fullName)}</strong>, ${total} kişilik katılımınız oluşturuldu (${formatTL(amount)}). 15 Ocak 2027 Cuma günü görüşmek üzere!</div><a href="${wpUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;background:#25D366;color:#052e16;font-weight:700;text-decoration:none;font-size:13px;">WhatsApp ile 0507 978 1414'e Bilgilendir</a>`
-      : `<div>Bildiriminiz alındı. Teşekkürler <strong>${escapeHtml(fullName)}</strong>, mazeretiniz kaydedildi.</div><a href="${wpUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;background:#25D366;color:#052e16;font-weight:700;text-decoration:none;font-size:13px;">WhatsApp ile 0507 978 1414'e Bilgilendir</a>`;
-    formFeedback.hidden = false;
-    formFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.location.href = wpUrl;
   } catch (err) {
     console.error("Firestore kayıt hatası:", err);
     showFeedback(
@@ -310,9 +359,9 @@ rsvpForm.addEventListener("submit", async (e) => {
     );
     formFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
   } finally {
-    submitBtn.disabled = false;
     submitBtn.innerHTML = originalBtnHtml;
     submitBtn.style.opacity = "1";
+    updateSubmitButtonState();
   }
 });
 
