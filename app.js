@@ -244,9 +244,15 @@ rsvpForm.addEventListener("submit", async (e) => {
     createdAtMs: Date.now(),
   };
 
+  const originalBtnHtml = submitBtn.innerHTML;
   submitBtn.disabled = true;
+  submitBtn.innerHTML = `<span>Gönderiliyor...</span>`;
+  submitBtn.style.opacity = "0.75";
   try {
-    await addDoc(rsvpsCol, entry);
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("timeout")), 8000)
+    );
+    await Promise.race([addDoc(rsvpsCol, entry), timeoutPromise]);
 
     rsvpForm.reset();
     state.status = "attending";
@@ -269,11 +275,16 @@ rsvpForm.addEventListener("submit", async (e) => {
   } catch (err) {
     console.error("Firestore kayıt hatası:", err);
     showFeedback(
-      "Kayıt gönderilemedi. Firestore veritabanının oluşturulduğundan ve kuralların açık olduğundan emin olun.",
+      err.message === "timeout"
+        ? "Bağlantı zaman aşımına uğradı. Lütfen reklam engelleyiciyi kapatıp veya farklı bir ağdan tekrar deneyiniz."
+        : "Kayıt gönderilemedi. Firestore veritabanının oluşturulduğundan ve kuralların açık olduğundan emin olun.",
       "error"
     );
+    formFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
   } finally {
     submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHtml;
+    submitBtn.style.opacity = "1";
   }
 });
 
