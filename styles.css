@@ -873,10 +873,33 @@ textarea {
 }
 
 @media (max-width: 760px) {
-  .invitation-frame { padding: 20px 14px 30px; }
-  .glass-card { padding: 20px 16px; }
+  .page-wrapper { padding: 14px 10px 24px; }
+  .invitation-frame { padding: 18px 12px 26px; border-radius: 16px; }
+  .corner-ornament { width: 38px; height: 38px; }
+  .top-bar { justify-content: center; gap: 10px; }
+  .sync-badge { padding-left: 0; }
+  .top-actions { justify-content: center; width: 100%; }
+  .pill-btn { font-size: 12px; padding: 7px 12px; }
+  .glass-card { padding: 18px 14px; border-radius: 14px; }
+  .emblem-svg { width: 158px; }
   .field-grid, .radio-grid, .counter-grid, .menu-cards-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .table-toolbar { flex-direction: column; }
   .table-toolbar select { width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .page-wrapper { padding: 8px 6px 20px; }
+  .invitation-frame { padding: 14px 10px 22px; }
+  .top-actions { gap: 6px; }
+  .pill-btn { font-size: 11.5px; padding: 6px 10px; }
+  .emblem-svg { width: 138px; }
+  .form-title { font-size: 24px; }
+  .event-time { font-size: 15.5px; }
+  .price-box { padding: 10px 18px; }
+  .price-value { font-size: 21px; }
+  .guest-box { padding: 14px 12px; }
+  .guest-box-total { text-align: left; }
+  .guest-box-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .stats-grid { grid-template-columns: 1fr; }
 }
