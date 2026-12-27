@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çınardere Erenler Kur'an Kursu • Dijital Davetiye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <div class="invitation-frame">
+      <!-- Corner Ornaments -->
+      <svg class="corner-ornament top-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 62V10C2 5.58 5.58 2 10 2H62" stroke="#d4b157" stroke-width="1.5"/>
+        <path d="M8 2V26H2M2 14H20V2M14 2V20H2M2 8H26V2" stroke="#d4b157" stroke-width="1.2"/>
+        <rect x="8" y="8" width="12" height="12" stroke="#d4b157" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-ornament top-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 62V10C2 5.58 5.58 2 10 2H62" stroke="#d4b157" stroke-width="1.5"/>
+        <path d="M8 2V26H2M2 14H20V2M14 2V20H2M2 8H26V2" stroke="#d4b157" stroke-width="1.2"/>
+        <rect x="8" y="8" width="12" height="12" stroke="#d4b157" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-ornament bottom-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 62V10C2 5.58 5.58 2 10 2H62" stroke="#d4b157" stroke-width="1.5"/>
+        <path d="M8 2V26H2M2 14H20V2M14 2V20H2M2 8H26V2" stroke="#d4b157" stroke-width="1.2"/>
+        <rect x="8" y="8" width="12" height="12" stroke="#d4b157" stroke-width="1.2"/>
+      </svg>
+      <svg class="corner-ornament bottom-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 62V10C2 5.58 5.58 2 10 2H62" stroke="#d4b157" stroke-width="1.5"/>
+        <path d="M8 2V26H2M2 14H20V2M14 2V20H2M2 8H26V2" stroke="#d4b157" stroke-width="1.2"/>
+        <rect x="8" y="8" width="12" height="12" stroke="#d4b157" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="sync-badge">
+          <span class="sync-dot"></span>
+          <span>Canlı Senkronize</span>
+        </div>
+
+        <nav class="top-actions" aria-label="Menü">
+          <button type="button" class="pill-btn" id="copyLinkBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span id="copyLinkText">Linki Kopyala</span>
+          </button>
+          <button type="button" class="pill-btn active" id="guestViewBtn">Davetli Formu</button>
+          <button type="button" class="pill-btn" id="organizerViewBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Organizatör</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- GUEST VIEW -->
+      <section id="guestView" class="view-section">
+        <!-- Hero -->
+        <div class="hero">
+          <div class="emblem-wrap" aria-hidden="true">
+            <svg class="emblem-svg" viewBox="0 0 220 185" fill="none">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e29a"/>
+                  <stop offset="45%" stop-color="#d8b559"/>
+                  <stop offset="100%" stop-color="#a8812d"/>
+                </linearGradient>
+              </defs>
+              <!-- Left Wreath -->
+              <g fill="url(#goldGrad)">
+                <ellipse cx="48" cy="146" rx="11" ry="4.5" transform="rotate(28 48 146)"/>
+                <ellipse cx="38" cy="130" rx="11" ry="4.5" transform="rotate(48 38 130)"/>
+                <ellipse cx="31" cy="112" rx="11" ry="4.5" transform="rotate(68 31 112)"/>
+                <ellipse cx="28" cy="92" rx="11" ry="4.5" transform="rotate(82 28 92)"/>
+                <ellipse cx="31" cy="72" rx="11" ry="4.5" transform="rotate(102 31 72)"/>
+                <ellipse cx="39" cy="54" rx="11" ry="4.5" transform="rotate(118 39 54)"/>
+                <ellipse cx="52" cy="38" rx="11" ry="4.5" transform="rotate(136 52 38)"/>
+                <ellipse cx="68" cy="26" rx="10" ry="4" transform="rotate(148 68 26)"/>
+                <ellipse cx="66" cy="158" rx="10" ry="4" transform="rotate(16 66 158)"/>
+                <ellipse cx="86" cy="166" rx="10" ry="4" transform="rotate(8 86 166)"/>
+              </g>
+              <!-- Right Wreath -->
+              <g fill="url(#goldGrad)" transform="translate(220,0) scale(-1,1)">
+                <ellipse cx="48" cy="146" rx="11" ry="4.5" transform="rotate(28 48 146)"/>
+                <ellipse cx="38" cy="130" rx="11" ry="4.5" transform="rotate(48 38 130)"/>
+                <ellipse cx="31" cy="112" rx="11" ry="4.5" transform="rotate(68 31 112)"/>
+                <ellipse cx="28" cy="92" rx="11" ry="4.5" transform="rotate(82 28 92)"/>
+                <ellipse cx="31" cy="72" rx="11" ry="4.5" transform="rotate(102 31 72)"/>
+                <ellipse cx="39" cy="54" rx="11" ry="4.5" transform="rotate(118 39 54)"/>
+                <ellipse cx="52" cy="38" rx="11" ry="4.5" transform="rotate(136 52 38)"/>
+                <ellipse cx="68" cy="26" rx="10" ry="4" transform="rotate(148 68 26)"/>
+                <ellipse cx="66" cy="158" rx="10" ry="4" transform="rotate(16 66 158)"/>
+                <ellipse cx="86" cy="166" rx="10" ry="4" transform="rotate(8 86 166)"/>
+              </g>
+              <!-- Crown / Sunburst -->
+              <path d="M74 66 L80 42 L92 52 L110 22 L128 52 L140 42 L146 66 Q110 76 74 66Z" fill="url(#goldGrad)"/>
+              <!-- Open Book -->
+              <path d="M84 67 Q97 60 110 66 Q123 60 136 67" stroke="#08142b" stroke-width="2.2" fill="none"/>
+              <path d="M88 73 Q99 67 110 72 Q121 67 132 73" stroke="#08142b" stroke-width="2" fill="none"/>
+              <text x="110" y="84" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2">2019</text>
+              <!-- Text Bands -->
+              <rect x="64" y="88" width="92" height="1.4" fill="url(#goldGrad)"/>
+              <text x="110" y="102" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.5">ERENLER</text>
+              <rect x="64" y="106" width="92" height="1.4" fill="url(#goldGrad)"/>
+              <text x="110" y="124" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800" letter-spacing="1">ÇİNARDERE</text>
+              <rect x="64" y="129" width="92" height="1.4" fill="url(#goldGrad)"/>
+              <text x="110" y="142" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.3">KUR'AN KURSU</text>
+            </svg>
+          </div>
+
+          <h1 class="course-title">Çınardere Erenler Kur'an Kursu</h1>
+          <div class="script-title">Davetlisiniz</div>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <!-- Program Card -->
+        <div class="glass-card program-card">
+          <div class="italic-kicker">~ Yemek Programı ~</div>
+          <div class="event-date">15.01.2027</div>
+          <div class="event-time">Cuma • Saat 19:00</div>
+
+          <div class="price-box">
+            <div class="price-label">Bir Kişilik Davetiye</div>
+            <div class="price-value">1.000 ₺</div>
+          </div>
+
+          <div class="italic-kicker mt-lg">~ Program Akışı ~</div>
+          <div class="schedule-item">
+            <span class="gold-text bold">19:00</span>
+            <span>Kur'an-ı Kerim Tilaveti, Kaside ve Okunan Hatimlerin Duası</span>
+          </div>
+          <div class="schedule-sub">• Yemek İkramı</div>
+
+          <hr class="card-hr" />
+
+          <div class="venue">
+            <div class="venue-name">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Salon Süleymaniye Maltepe</span>
+            </div>
+            <div class="venue-address">Altayçeşme, 34843 Maltepe / İstanbul</div>
+            <a
+              class="map-btn"
+              href="https://www.google.com/maps/search/?api=1&query=Salon+S%C3%BCleymaniye+Maltepe+Altay%C3%A7e%C5%9Fme+34843+Maltepe+%C4%B0stanbul"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              <span>Google Haritalar Yol Tarifi</span>
+            </a>
+          </div>
+
+          <hr class="card-hr" />
+
+          <div class="accordion">
+            <button type="button" class="accordion-trigger" id="menuToggle" aria-expanded="false">
+              <span class="accordion-title">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                  <path d="M7 2v20"/>
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                </svg>
+                <span>Gecenin İkram Menüsünü Görüntüle</span>
+              </span>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="accordion-content" id="menuContent" hidden>
+              <div class="menu-cards-grid">
+                <div class="menu-card">
+                  <h3 class="menu-card-title">Ana Menü</h3>
+                  <p>Mercimek Çorbası</p>
+                  <p>Keşkek Yatağında<br />Dana Tiftik</p>
+                </div>
+                <div class="menu-card">
+                  <h3 class="menu-card-title">Orta Menü</h3>
+                  <p>Yaprak Sarma • Çiğ Köfte</p>
+                  <p>Havuç Tarator • Humus</p>
+                  <p>Elif Böreği • Kabak Tatlısı</p>
+                </div>
+                <div class="menu-card">
+                  <h3 class="menu-card-title">İçecekler</h3>
+                  <p>Osmanlı Şerbeti</p>
+                  <p>Ayran • Su • Soda</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RSVP Form Card -->
+        <div class="glass-card form-card" id="rsvpFormCard">
+          <div class="mini-emblem-box" aria-hidden="true">
+            <svg viewBox="0 0 220 185" fill="none">
+              <g fill="#d8b559">
+                <ellipse cx="48" cy="146" rx="11" ry="4.5" transform="rotate(28 48 146)"/>
+                <ellipse cx="38" cy="130" rx="11" ry="4.5" transform="rotate(48 38 130)"/>
+                <ellipse cx="31" cy="112" rx="11" ry="4.5" transform="rotate(68 31 112)"/>
+                <ellipse cx="28" cy="92" rx="11" ry="4.5" transform="rotate(82 28 92)"/>
+                <ellipse cx="31" cy="72" rx="11" ry="4.5" transform="rotate(102 31 72)"/>
+                <ellipse cx="39" cy="54" rx="11" ry="4.5" transform="rotate(118 39 54)"/>
+                <ellipse cx="52" cy="38" rx="11" ry="4.5" transform="rotate(136 52 38)"/>
+                <ellipse cx="68" cy="26" rx="10" ry="4" transform="rotate(148 68 26)"/>
+              </g>
+              <g fill="#d8b559" transform="translate(220,0) scale(-1,1)">
+                <ellipse cx="48" cy="146" rx="11" ry="4.5" transform="rotate(28 48 146)"/>
+                <ellipse cx="38" cy="130" rx="11" ry="4.5" transform="rotate(48 38 130)"/>
+                <ellipse cx="31" cy="112" rx="11" ry="4.5" transform="rotate(68 31 112)"/>
+                <ellipse cx="28" cy="92" rx="11" ry="4.5" transform="rotate(82 28 92)"/>
+                <ellipse cx="31" cy="72" rx="11" ry="4.5" transform="rotate(102 31 72)"/>
+                <ellipse cx="39" cy="54" rx="11" ry="4.5" transform="rotate(118 39 54)"/>
+                <ellipse cx="52" cy="38" rx="11" ry="4.5" transform="rotate(136 52 38)"/>
+                <ellipse cx="68" cy="26" rx="10" ry="4" transform="rotate(148 68 26)"/>
+              </g>
+              <path d="M74 66 L80 42 L92 52 L110 22 L128 52 L140 42 L146 66 Q110 76 74 66Z" fill="#f0d37d"/>
+              <text x="110" y="102" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.5">ERENLER</text>
+              <text x="110" y="124" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800" letter-spacing="1">ÇİNARDERE</text>
+              <text x="110" y="142" text-anchor="middle" fill="#f7e29a" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.3">KUR'AN KURSU</text>
+            </svg>
+          </div>
+
+          <h2 class="form-title">Katılım Bildirim Formu</h2>
+          <p class="form-subtitle">Lütfen katılım durumunuzu ve kişi sayınızı belirterek bildirimde bulununuz.</p>
+
+          <form id="rsvpForm" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="fullName">AD SOYAD <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Adınız Soyadınız" required />
+              </div>
+              <div class="field">
+                <label for="phone">TELEFON NUMARASI <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="05XX XXX XX XX" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>KATILIM DURUMUNUZ <span class="req">*</span></label>
+              <div class="radio-grid">
+                <label class="radio-card selected" data-status="attending">
+                  <input type="radio" name="status" value="attending" checked />
+                  <span class="radio-ring"></span>
+                  <span class="radio-text">
+                    <strong>Katılacağım</strong>
+                    <small>Programda yer alacağım</small>
+                  </span>
+                </label>
+
+                <label class="radio-card" data-status="declined">
+                  <input type="radio" name="status" value="declined" />
+                  <span class="radio-ring"></span>
+                  <span class="radio-text">
+                    <strong>Katılamayacağım</strong>
+                    <small>Mazeret bildirmek istiyorum</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Guest Breakdown Box -->
+            <div class="guest-box" id="guestBreakdownBox">
+              <div class="guest-box-header">
+                <div>
+                  <div class="guest-box-title">KATILIMCI KİŞİ DAĞILIMI (BAY / BAYAN / ÇOCUK)</div>
+                  <div class="guest-box-sub">Kişi başı davetiye bedeli 1.000 ₺'dir (Toplam en fazla 20 kişi)</div>
+                </div>
+                <div class="guest-box-total">
+                  <div class="calc-label" id="calcFormula">1 Kişi × 1.000 ₺</div>
+                  <div class="calc-price" id="calcPrice">1.000 ₺</div>
+                </div>
+              </div>
+
+              <div class="counter-grid">
+                <div class="counter-card">
+                  <div class="counter-label">
+                    <strong>Bay</strong>
+                    <small>Yetişkin Bay</small>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="step-btn" data-target="men" data-delta="-1" aria-label="Bay azalt">−</button>
+                    <span class="step-val" id="menCount">1</span>
+                    <button type="button" class="step-btn" data-target="men" data-delta="1" aria-label="Bay artır">+</button>
+                  </div>
+                </div>
+
+                <div class="counter-card">
+                  <div class="counter-label">
+                    <strong>Bayan</strong>
+                    <small>Yetişkin Bayan</small>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="step-btn" data-target="women" data-delta="-1" aria-label="Bayan azalt">−</button>
+                    <span class="step-val" id="womenCount">0</span>
+                    <button type="button" class="step-btn" data-target="women" data-delta="1" aria-label="Bayan artır">+</button>
+                  </div>
+                </div>
+
+                <div class="counter-card">
+                  <div class="counter-label">
+                    <strong>Çocuk</strong>
+                    <small>Çocuk Misafir</small>
+                  </div>
+                  <div class="counter-controls">
+                    <button type="button" class="step-btn" data-target="children" data-delta="-1" aria-label="Çocuk azalt">−</button>
+                    <span class="step-val" id="childrenCount">0</span>
+                    <button type="button" class="step-btn" data-target="children" data-delta="1" aria-label="Çocuk artır">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guest-box-footer">
+                <span>Toplam Katılımcı:</span>
+                <strong id="totalSummary">1 Kişi (1 Bay, 0 Bayan, 0 Çocuk)</strong>
+              </div>
+            </div>
+
+            <div class="field mt-md">
+              <label for="note">NOTUNUZ / MESAJINIZ <span class="opt">(isteğe bağlı)</span></label>
+              <textarea id="note" name="note" rows="3" placeholder="Örn: Ailece katılıyoruz, hayırlı programlar dileriz..."></textarea>
+            </div>
+
+            <div id="formFeedback" class="feedback-msg" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="submit-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span>Katılımı Bildir</span>
+            </button>
+          </form>
+        </div>
+
+        <p class="closing-quote">"Bir Davetten Çok Daha Fazlası..."</p>
+      </section>
+
+      <!-- ORGANIZER VIEW -->
+      <section id="organizerView" class="view-section" hidden>
+        <!-- Password Gate -->
+        <div class="glass-card password-card" id="passwordGate">
+          <div class="lock-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h2 class="form-title">Organizatör Girişi</h2>
+          <p class="form-subtitle">Katılım bilgilerini görüntülemek için lütfen şifreyi giriniz.</p>
+          <form id="passwordForm" class="password-form">
+            <input type="password" id="organizerPassword" placeholder="Şifre" inputmode="numeric" autocomplete="off" required />
+            <div id="passwordError" class="feedback-msg error" hidden>Şifre hatalı. Lütfen tekrar deneyiniz.</div>
+            <button type="submit" class="submit-btn">Giriş Yap</button>
+          </form>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="organizerDashboard" hidden>
+          <div class="dash-header">
+            <div>
+              <h2 class="form-title" style="text-align:left;margin-bottom:4px;">Katılım Bilgileri Paneli</h2>
+              <p class="form-subtitle" style="text-align:left;margin-bottom:0;">15.01.2027 Cuma • Saat 19:00</p>
+            </div>
+            <div class="dash-actions">
+              <button type="button" class="pill-btn" id="exportCsvBtn">CSV İndir</button>
+              <button type="button" class="pill-btn" id="logoutBtn">Çıkış</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Toplam Kayıt</div>
+              <div class="stat-value" id="statTotalForms">0</div>
+            </div>
+            <div class="stat-card highlight">
+              <div class="stat-label">Katılacak Kişi</div>
+              <div class="stat-value" id="statTotalPeople">0</div>
+              <div class="stat-sub" id="statBreakdown">0 Bay • 0 Bayan • 0 Çocuk</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Katılamayan</div>
+              <div class="stat-value" id="statDeclined">0</div>
+            </div>
+            <div class="stat-card highlight">
+              <div class="stat-label">Toplam Tutar</div>
+              <div class="stat-value" id="statTotalAmount">0 ₺</div>
+            </div>
+          </div>
+
+          <div class="glass-card table-card">
+            <div class="table-toolbar">
+              <input type="search" id="searchInput" placeholder="Ad soyad, telefon veya not ara..." />
+              <select id="statusFilter">
+                <option value="all">Tümü</option>
+                <option value="attending">Katılacak</option>
+                <option value="declined">Katılamayacak</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="rsvp-table">
+                <thead>
+                  <tr>
+                    <th>Ad Soyad</th>
+                    <th>Telefon</th>
+                    <th>Durum</th>
+                    <th>Bay</th>
+                    <th>Bayan</th>
+                    <th>Çocuk</th>
+                    <th>Toplam</th>
+                    <th>Tutar</th>
+                    <th>Not</th>
+                    <th>Tarih</th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="rsvpTableBody"></tbody>
+              </table>
+            </div>
+            <div id="emptyState" class="empty-state" hidden>Henüz kayıt bulunmuyor.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="outer-footer">
+      Çınardere Erenler Kur'an Kursu • Dijital Davetiye &amp; LCV Sistemi
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
