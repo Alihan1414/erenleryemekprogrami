@@ -687,6 +687,10 @@ textarea {
   filter: grayscale(0.25);
 }
 
+.iban-box[hidden] {
+  display: none;
+}
+
 .iban-box {
   margin-top: 12px;
   padding: 14px 16px;

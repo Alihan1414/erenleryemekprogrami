@@ -62,6 +62,8 @@ const paymentMethodField = document.getElementById("paymentMethodField");
 const ibanBox = document.getElementById("ibanBox");
 const copyIbanBtn = document.getElementById("copyIbanBtn");
 const ibanText = document.getElementById("ibanText");
+const copyRecipientBtn = document.getElementById("copyRecipientBtn");
+const recipientText = document.getElementById("recipientText");
 const menCount = document.getElementById("menCount");
 const womenCount = document.getElementById("womenCount");
 const childrenCount = document.getElementById("childrenCount");
@@ -240,6 +242,19 @@ copyIbanBtn.addEventListener("click", async () => {
   }
   setTimeout(() => {
     copyIbanBtn.textContent = "Kopyala";
+  }, 1800);
+});
+
+// Copy Recipient Name
+copyRecipientBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(recipientText.textContent.trim());
+    copyRecipientBtn.textContent = "Kopyalandı!";
+  } catch {
+    copyRecipientBtn.textContent = "Kopyalanamadı";
+  }
+  setTimeout(() => {
+    copyRecipientBtn.textContent = "Kopyala";
   }, 1800);
 });
 
