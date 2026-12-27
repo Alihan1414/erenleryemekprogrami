@@ -259,10 +259,11 @@ rsvpForm.addEventListener("submit", async (e) => {
 
     showFeedback(
       isAttending
-        ? `Teşekkürler ${fullName}! Katılım bildiriminiz (${total} kişi) kaydedildi.`
-        : `Teşekkürler ${fullName}. Mazeret bildiriminiz kaydedildi.`,
+        ? `Kaydınız başarıyla alındı! Teşekkürler ${fullName}, ${total} kişilik katılımınız oluşturuldu. 15 Ocak 2027 Cuma günü görüşmek üzere!`
+        : `Bildiriminiz alındı. Teşekkürler ${fullName}, mazeretiniz kaydedildi.`,
       "success"
     );
+    formFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     console.error("Firestore kayıt hatası:", err);
     showFeedback(
