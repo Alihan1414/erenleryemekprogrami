@@ -26,7 +26,9 @@ const db = initializeFirestore(app, {
 });
 const rsvpsCol = collection(db, "rsvps");
 
-const UNIT_PRICE = 1000;
+const ADULT_PRICE = 1000;
+const CHILD_PRICE = 500;
+const WHATSAPP_NUMBER = "905079781414";
 const MAX_GUESTS = 20;
 const ORGANIZER_PIN = "1434";
 const AUTH_KEY = "erenler_org_unlocked_v1";
@@ -92,13 +94,23 @@ function showFeedback(message, type) {
   formFeedback.hidden = false;
 }
 
+function calculateAmount(men, women, children) {
+  return (men + women) * ADULT_PRICE + children * CHILD_PRICE;
+}
+
 function updateGuestCounters() {
-  const total = state.men + state.women + state.children;
+  const adults = state.men + state.women;
+  const total = adults + state.children;
+  const amount = calculateAmount(state.men, state.women, state.children);
   menCount.textContent = state.men;
   womenCount.textContent = state.women;
   childrenCount.textContent = state.children;
-  calcFormula.textContent = `${total} Kişi × ${formatTL(UNIT_PRICE)}`;
-  calcPrice.textContent = formatTL(total * UNIT_PRICE);
+  if (state.children > 0) {
+    calcFormula.textContent = `${adults} Yetişkin + ${state.children} Çocuk`;
+  } else {
+    calcFormula.textContent = `${total} Kişi × ${formatTL(ADULT_PRICE)}`;
+  }
+  calcPrice.textContent = formatTL(amount);
   totalSummary.textContent = `${total} Kişi (${state.men} Bay, ${state.women} Bayan, ${state.children} Çocuk)`;
 }
 
@@ -230,6 +242,8 @@ rsvpForm.addEventListener("submit", async (e) => {
   const children = isAttending ? state.children : 0;
   const total = men + women + children;
 
+  const amount = calculateAmount(men, women, children);
+
   const entry = {
     fullName,
     phone,
@@ -238,7 +252,7 @@ rsvpForm.addEventListener("submit", async (e) => {
     women,
     children,
     total,
-    amount: total * UNIT_PRICE,
+    amount,
     note,
     createdAt: new Date().toLocaleString("tr-TR"),
     createdAtMs: Date.now(),
@@ -265,12 +279,26 @@ rsvpForm.addEventListener("submit", async (e) => {
     guestBreakdownBox.hidden = false;
     updateGuestCounters();
 
-    showFeedback(
+    const wpLines = [
+      `Yeni Katılım Bildirimi (15.01.2027)`,
+      `Ad Soyad: ${fullName}`,
+      `Telefon: ${phone}`,
+      `Durum: ${isAttending ? "Katılacak" : "Katılamayacak"}`,
       isAttending
-        ? `Kaydınız başarıyla alındı! Teşekkürler ${fullName}, ${total} kişilik katılımınız oluşturuldu. 15 Ocak 2027 Cuma günü görüşmek üzere!`
-        : `Bildiriminiz alındı. Teşekkürler ${fullName}, mazeretiniz kaydedildi.`,
-      "success"
-    );
+        ? `Kişi: ${total} (${men} Bay, ${women} Bayan, ${children} Çocuk - 12 yaş altı)`
+        : null,
+      isAttending ? `Toplam Tutar: ${formatTL(amount)}` : null,
+      note ? `Not: ${note}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const wpUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(wpLines)}`;
+
+    formFeedback.className = "feedback-msg success";
+    formFeedback.innerHTML = isAttending
+      ? `<div>Kaydınız başarıyla alındı! Teşekkürler <strong>${escapeHtml(fullName)}</strong>, ${total} kişilik katılımınız oluşturuldu (${formatTL(amount)}). 15 Ocak 2027 Cuma günü görüşmek üzere!</div><a href="${wpUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;background:#25D366;color:#052e16;font-weight:700;text-decoration:none;font-size:13px;">WhatsApp ile 0507 978 1414'e Bilgilendir</a>`
+      : `<div>Bildiriminiz alındı. Teşekkürler <strong>${escapeHtml(fullName)}</strong>, mazeretiniz kaydedildi.</div><a href="${wpUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;padding:8px 14px;border-radius:8px;background:#25D366;color:#052e16;font-weight:700;text-decoration:none;font-size:13px;">WhatsApp ile 0507 978 1414'e Bilgilendir</a>`;
+    formFeedback.hidden = false;
     formFeedback.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     console.error("Firestore kayıt hatası:", err);
