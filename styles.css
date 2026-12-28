@@ -578,6 +578,29 @@ textarea {
   color: var(--gold);
 }
 
+.tap-copy {
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.tap-copy:hover {
+  background: rgba(216, 181, 89, 0.14);
+}
+
+.tap-hint {
+  font-size: 11px;
+  color: var(--gold-light);
+  opacity: 0.85;
+  margin-left: 4px;
+}
+
+#ibanText,
+#recipientText {
+  cursor: pointer;
+}
+
 /* Guest Breakdown Box */
 .guest-box {
   background: rgba(12, 28, 60, 0.72);

@@ -234,30 +234,39 @@ document.querySelectorAll(".payment-card").forEach((card) => {
   });
 });
 
-// Copy IBAN
-copyIbanBtn.addEventListener("click", async () => {
+// Copy IBAN (button + direct click on text)
+async function copyTextWithFeedback(text, labelEl, defaultLabel) {
   try {
-    await navigator.clipboard.writeText(ibanText.textContent.trim());
-    copyIbanBtn.textContent = "Kopyalandı!";
+    await navigator.clipboard.writeText(text);
+    labelEl.textContent = "Kopyalandı!";
   } catch {
-    copyIbanBtn.textContent = "Kopyalanamadı";
+    labelEl.textContent = "Kopyalanamadı";
   }
   setTimeout(() => {
-    copyIbanBtn.textContent = "Kopyala";
+    labelEl.textContent = defaultLabel;
   }, 1800);
-});
+}
 
-// Copy Recipient Name
-copyRecipientBtn.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(recipientText.textContent.trim());
-    copyRecipientBtn.textContent = "Kopyalandı!";
-  } catch {
-    copyRecipientBtn.textContent = "Kopyalanamadı";
-  }
-  setTimeout(() => {
-    copyRecipientBtn.textContent = "Kopyala";
-  }, 1800);
+copyIbanBtn.addEventListener("click", () =>
+  copyTextWithFeedback(ibanText.textContent.trim(), copyIbanBtn, "Kopyala")
+);
+ibanText.addEventListener("click", () =>
+  copyTextWithFeedback(ibanText.textContent.trim(), copyIbanBtn, "Kopyala")
+);
+
+copyRecipientBtn.addEventListener("click", () =>
+  copyTextWithFeedback(recipientText.textContent.trim(), copyRecipientBtn, "Kopyala")
+);
+recipientText.addEventListener("click", () =>
+  copyTextWithFeedback(recipientText.textContent.trim(), copyRecipientBtn, "Kopyala")
+);
+
+// Tap-to-copy inside Declined Support box
+document.querySelectorAll(".tap-copy").forEach((el) => {
+  el.addEventListener("click", () => {
+    const hint = el.querySelector(".tap-hint");
+    copyTextWithFeedback(el.dataset.copy, hint, "(kopyala)");
+  });
 });
 
 // Step buttons
