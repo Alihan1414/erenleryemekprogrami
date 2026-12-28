@@ -58,6 +58,7 @@ const menuContent = document.getElementById("menuContent");
 const rsvpForm = document.getElementById("rsvpForm");
 const submitBtn = document.getElementById("submitBtn");
 const guestBreakdownBox = document.getElementById("guestBreakdownBox");
+const declinedSupportBox = document.getElementById("declinedSupportBox");
 const paymentMethodField = document.getElementById("paymentMethodField");
 const ibanBox = document.getElementById("ibanBox");
 const copyIbanBtn = document.getElementById("copyIbanBtn");
@@ -214,6 +215,7 @@ document.querySelectorAll(".radio-card[data-status]").forEach((card) => {
       c.classList.toggle("selected", c.dataset.status === value);
     });
     guestBreakdownBox.hidden = value !== "attending";
+    declinedSupportBox.hidden = value !== "declined";
     paymentMethodField.hidden = value !== "attending";
     updateSubmitButtonState();
   });
@@ -359,6 +361,7 @@ rsvpForm.addEventListener("submit", async (e) => {
       c.classList.remove("selected");
     });
     guestBreakdownBox.hidden = false;
+    declinedSupportBox.hidden = true;
     paymentMethodField.hidden = false;
     ibanBox.hidden = true;
     updateGuestCounters();
